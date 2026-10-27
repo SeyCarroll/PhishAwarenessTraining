@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Log In - Phish Awareness Training{% endblock %}
+
+{% block content %}
+<div class="login-box">
+    <h1>Employee Log In</h1>
+    <p>Please log in to start your phishing awareness training.</p>
+
+    <form method="POST" action="{{ url_for('main.login') }}">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autofocus>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit" class="btn">Log In</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Phish Awareness Training{% endblock %}
+
+{% block content %}
+<h1>Welcome, {{ current_user.full_name }}</h1>
+<p>Department: {{ current_user.department }}</p>
+
+{% if current_user.training_required %}
+    <div class="notice notice-warning">
+        <strong>Training Required:</strong> You did not pass the recent simulated phishing test.
+        Please complete the training lessons and final quiz below.
+    </div>
+{% else %}
+    <div class="notice notice-info">
+        You are not required to take this training, but you are welcome to practice.
+    </div>
+{% endif %}
+
+<!-- These sections will be built in later phases -->
+<div class="card-grid">
+    <div class="card">
+        <h2>1. Training Lessons</h2>
+        <p>Learn the common signs of a phishing email.</p>
+        <p class="coming-soon">Coming in Phase 2</p>
+    </div>
+    <div class="card">
+        <h2>2. Practice Inbox</h2>
+        <p>Decide if emails are phishing or legitimate.</p>
+        <p class="coming-soon">Coming in Phase 3</p>
+    </div>
+    <div class="card">
+        <h2>3. Final Quiz</h2>
+        <p>Test what you learned. You need 80% to pass.</p>
+        <p class="coming-soon">Coming in Phase 4</p>
+    </div>
+</div>
+{% endblock %}
