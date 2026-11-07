@@ -19,7 +19,6 @@
     </header>
 
     <main class="container">
-        <!-- Flash messages (success / error popups) show up here -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}

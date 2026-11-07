@@ -1,19 +1,11 @@
-# This script fills the database with fake (simulated) employees for testing.
-# Run it from the main project folder:   python data/seed_users.py
-#
-# WARNING: running this again will delete the existing users and re-add them.
-
 import os
 import sys
 
-# Add the main project folder to the path so "from app import ..." works
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from app import create_app, db
 from app.models import User
 
-# All of these people and the company are made up.
-# Fake company name: Brightside Logistics
 fake_users = [
     {
         "username": "admin",
@@ -62,7 +54,6 @@ def seed():
     app = create_app()
 
     with app.app_context():
-        # Remove old users first so we don't get duplicate usernames
         User.query.delete()
 
         for info in fake_users:
@@ -82,7 +73,6 @@ def seed():
         print("\nTest logins:")
         for info in fake_users:
             print(f"  {info['username']:10} / {info['password']}")
-
 
 if __name__ == "__main__":
     seed()

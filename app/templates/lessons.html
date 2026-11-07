@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Training Modules - Phish Awareness Training{% endblock %}
+
+{% block content %}
+<h1>Training Modules</h1>
+<p>Complete all {{ lessons_total }} modules to learn how to spot phishing emails.
+You can take them in any order.</p>
+
+{% if lessons_total > 0 %}
+    {% set percent = (lessons_done / lessons_total * 100) | round | int %}
+{% else %}
+    {% set percent = 0 %}
+{% endif %}
+
+<div class="progress">
+    <p class="progress-text">{{ lessons_done }} of {{ lessons_total }} completed ({{ percent }}%)</p>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ percent }}%;"></div>
+    </div>
+</div>
+
+{% if lessons %}
+    <ul class="lesson-list">
+        {% for lesson in lessons %}
+            <li class="lesson-item">
+                <a href="{{ url_for('main.lesson', lesson_id=lesson.id) }}">
+                    {{ lesson.lesson_order }}. {{ lesson.title }}
+                </a>
+
+                {% if lesson.id in completed_ids %}
+                    <span class="status status-done">&#10003; Completed</span>
+                {% else %}
+                    <span class="status status-todo">Not started</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No training modules have been added yet.</p>
+{% endif %}
+
+<p><a href="{{ url_for('main.dashboard') }}">&larr; Back to Dashboard</a></p>
+{% endblock %}

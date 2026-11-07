@@ -17,12 +17,19 @@
     </div>
 {% endif %}
 
-<!-- These sections will be built in later phases -->
 <div class="card-grid">
     <div class="card">
-        <h2>1. Training Lessons</h2>
+        <h2>1. Training Modules</h2>
         <p>Learn the common signs of a phishing email.</p>
-        <p class="coming-soon">Coming in Phase 2</p>
+        <p><strong>{{ lessons_done }} of {{ lessons_total }}</strong> modules completed</p>
+        {% if lessons_total > 0 and lessons_done == lessons_total %}
+            <p class="status status-done">&#10003; All modules completed</p>
+            <a href="{{ url_for('main.lessons') }}">Review Modules &rarr;</a>
+        {% elif lessons_done > 0 %}
+            <a href="{{ url_for('main.lessons') }}">Continue Training &rarr;</a>
+        {% else %}
+            <a href="{{ url_for('main.lessons') }}">Start Training &rarr;</a>
+        {% endif %}
     </div>
     <div class="card">
         <h2>2. Practice Inbox</h2>

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lesson.title }} - Phish Awareness Training{% endblock %}
+
+{% block content %}
+<p><a href="{{ url_for('main.lessons') }}">&larr; Back to Training Modules</a></p>
+
+<div class="lesson-page">
+    <p class="lesson-number">Module {{ lesson.lesson_order }}</p>
+    <h1>{{ lesson.title }}</h1>
+
+    {% if is_completed %}
+        <p class="status status-done">&#10003; You completed this module</p>
+    {% endif %}
+
+    <div class="lesson-content">
+        {{ lesson.content | safe }}
+    </div>
+
+    <form method="POST" action="{{ url_for('main.complete_lesson', lesson_id=lesson.id) }}">
+        {% if is_completed %}
+            <button type="submit" class="btn">Continue</button>
+        {% else %}
+            <button type="submit" class="btn">Mark Complete</button>
+        {% endif %}
+    </form>
+
+    <div class="lesson-nav">
+        {% if previous_lesson %}
+            <a href="{{ url_for('main.lesson', lesson_id=previous_lesson.id) }}">&larr; Previous: {{ previous_lesson.title }}</a>
+        {% else %}
+            <span></span>
+        {% endif %}
+
+        {% if next_lesson %}
+            <a href="{{ url_for('main.lesson', lesson_id=next_lesson.id) }}">Next: {{ next_lesson.title }} &rarr;</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
