@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ scenario.subject }} - Practice Inbox{% endblock %}
+
+{% block content %}
+<p><a href="{{ url_for('main.inbox') }}">&larr; Back to Inbox</a></p>
+
+<div class="email-view">
+    <div class="email-header">
+        <h1 class="email-subject">{{ scenario.subject }}</h1>
+        <p><strong>From:</strong> {{ scenario.sender_name }} &lt;{{ scenario.sender_email }}&gt;</p>
+        <p><strong>To:</strong> {{ current_user.full_name }}</p>
+    </div>
+
+    <div class="email-body">
+        {{ scenario.body | safe }}
+    </div>
+
+    <div id="link-warning" class="link-warning" hidden></div>
+</div>
+
+<div class="answer-box">
+    <h2>Is this email phishing or legitimate?</h2>
+    <p class="hint">Tip: check the sender's address and hover your mouse over any links before you decide.</p>
+
+    <form method="POST" action="{{ url_for('main.answer_email', scenario_id=scenario.id) }}" class="answer-buttons">
+        <button type="submit" name="answer" value="phishing" class="btn-answer btn-phishing">This is Phishing</button>
+        <button type="submit" name="answer" value="legitimate" class="btn-answer btn-legit">This is Legitimate</button>
+    </form>
+</div>
+{% endblock %}

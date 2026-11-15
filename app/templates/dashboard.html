@@ -34,7 +34,13 @@
     <div class="card">
         <h2>2. Practice Inbox</h2>
         <p>Decide if emails are phishing or legitimate.</p>
-        <p class="coming-soon">Coming in Phase 3</p>
+        <p><strong>{{ emails_answered }} of {{ emails_total }}</strong> emails answered</p>
+        {% if emails_answered > 0 %}
+            <p>Score: <strong>{{ inbox_score }}%</strong></p>
+            <a href="{{ url_for('main.inbox') }}">Continue Practicing &rarr;</a>
+        {% else %}
+            <a href="{{ url_for('main.inbox') }}">Open Inbox &rarr;</a>
+        {% endif %}
     </div>
     <div class="card">
         <h2>3. Final Quiz</h2>

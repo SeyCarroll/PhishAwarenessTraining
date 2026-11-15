@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Practice Inbox - Phish Awareness Training{% endblock %}
+
+{% block content %}
+<h1>Practice Inbox</h1>
+<p>Open each email and decide if it is <strong>phishing</strong> or <strong>legitimate</strong>.
+Some of these emails are safe, so look carefully. You can try an email again at any time.</p>
+
+<div class="progress">
+    <p class="progress-text">
+        {{ emails_answered }} of {{ emails_total }} answered
+        &nbsp;|&nbsp; Score: {{ inbox_score }}% ({{ emails_correct }} correct)
+    </p>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ inbox_score }}%;"></div>
+    </div>
+</div>
+
+{% if scenarios %}
+    <div class="inbox">
+        {% for scenario in scenarios %}
+            {% set attempt = latest_attempts.get(scenario.id) %}
+            <a class="inbox-row" href="{{ url_for('main.email', scenario_id=scenario.id) }}">
+                <span class="inbox-sender">{{ scenario.sender_name }}</span>
+                <span class="inbox-subject">{{ scenario.subject }}</span>
+                {% if attempt is none %}
+                    <span class="status status-todo">Not answered</span>
+                {% elif attempt.was_correct %}
+                    <span class="status status-done">&#10003; Correct</span>
+                {% else %}
+                    <span class="status status-wrong">&#10007; Incorrect</span>
+                {% endif %}
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No practice emails have been added yet.</p>
+{% endif %}
+
+<p><a href="{{ url_for('main.dashboard') }}">&larr; Back to Dashboard</a></p>
+{% endblock %}

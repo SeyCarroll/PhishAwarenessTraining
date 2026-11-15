@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Result - Practice Inbox{% endblock %}
+
+{% block content %}
+{% if was_correct %}
+    <div class="result-banner result-correct">
+        <h1>&#10003; Correct!</h1>
+    </div>
+{% else %}
+    <div class="result-banner result-wrong">
+        <h1>&#10007; Not quite</h1>
+    </div>
+{% endif %}
+
+<div class="result-box">
+    <p>
+        You said this email was <strong>{% if user_said_phishing %}phishing{% else %}legitimate{% endif %}</strong>.
+        This email was <strong>{% if scenario.is_phishing %}PHISHING{% else %}LEGITIMATE{% endif %}</strong>.
+    </p>
+
+    <div class="example-email">
+        <p><strong>From:</strong> {{ scenario.sender_name }} &lt;{{ scenario.sender_email }}&gt;</p>
+        <p><strong>Subject:</strong> {{ scenario.subject }}</p>
+    </div>
+
+    {% if scenario.is_phishing %}
+        <h2>Red Flags</h2>
+        {% set list_class = "flag-list flag-list-bad" %}
+    {% else %}
+        <h2>Why This Email Is Safe</h2>
+        {% set list_class = "flag-list flag-list-good" %}
+    {% endif %}
+
+    <ul class="{{ list_class }}">
+        {% for flag in flags %}
+            <li>{{ flag }}</li>
+        {% endfor %}
+    </ul>
+
+    <div class="takeaways">
+        <h3>What to Remember</h3>
+        <p>{{ scenario.explanation }}</p>
+    </div>
+</div>
+
+<div class="result-nav">
+    {% if next_scenario %}
+        <a class="btn-link" href="{{ url_for('main.email', scenario_id=next_scenario.id) }}">Next Email &rarr;</a>
+    {% endif %}
+    <a class="btn-link btn-link-secondary" href="{{ url_for('main.inbox') }}">Back to Inbox</a>
+</div>
+{% endblock %}

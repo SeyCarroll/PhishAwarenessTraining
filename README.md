@@ -24,9 +24,10 @@ source venv/bin/activate
 # 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Seed the database (fake users, then the training lessons)
+# 4. Seed the database (fake users, training lessons, practice emails)
 python data/seed_users.py
 python data/seed_lessons.py
+python data/seed_scenarios.py
 
 # 5. Run the app
 python run.py
@@ -48,3 +49,4 @@ All users and the company (Brightside Logistics) are fictional.
 ## Features
 - **Login system** - simulated employees log in with a username and password (passwords are stored as hashes)
 - **Training modules** - 5 lessons on spotting phishing, with example emails and key takeaways; progress is saved per user
+- **Practice inbox** - 6 simulated emails (4 phishing, 2 legitimate); users decide "Phishing" or "Legitimate" and get feedback with the red flags explained; score is based on each user's latest answer per email
