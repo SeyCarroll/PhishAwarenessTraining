@@ -5,6 +5,8 @@ from app.models import User, Lesson, LessonProgress, Scenario, Attempt
 
 main = Blueprint("main", __name__)
 
+PASSING_SCORE = 80
+
 
 @main.route("/")
 def index():
@@ -50,20 +52,68 @@ def logout():
 @main.route("/dashboard")
 @login_required
 def dashboard():
-    lessons_done = len(get_completed_lesson_ids(current_user))
+    progress = get_progress(current_user)
+    return render_template("dashboard.html", progress=progress, passing_score=PASSING_SCORE)
+
+
+def get_progress(user):
+    lessons_done = len(get_completed_lesson_ids(user))
     lessons_total = Lesson.query.count()
 
-    latest_attempts = get_latest_attempts(current_user)
+    latest_attempts = get_latest_attempts(user)
+    emails_answered = len(latest_attempts)
     emails_total = Scenario.query.count()
     emails_correct = count_correct(latest_attempts)
+    inbox_score = calculate_score(emails_correct, emails_total)
+
+    all_lessons_done = lessons_total > 0 and lessons_done == lessons_total
+    all_emails_answered = emails_total > 0 and emails_answered == emails_total
+    passed_inbox = inbox_score >= PASSING_SCORE
+
+    training_complete = all_lessons_done and all_emails_answered and passed_inbox
+
+    return {
+        "lessons_done": lessons_done,
+        "lessons_total": lessons_total,
+        "emails_answered": emails_answered,
+        "emails_total": emails_total,
+        "emails_correct": emails_correct,
+        "inbox_score": inbox_score,
+        "all_lessons_done": all_lessons_done,
+        "all_emails_answered": all_emails_answered,
+        "passed_inbox": passed_inbox,
+        "training_complete": training_complete,
+    }
+
+
+@main.route("/admin")
+@login_required
+def admin():
+    if not current_user.is_admin():
+        abort(403)
+
+    employees = User.query.filter_by(role="employee").order_by(User.full_name).all()
+
+    rows = []
+    required_count = 0
+    required_complete_count = 0
+
+    for employee in employees:
+        progress = get_progress(employee)
+        rows.append({"employee": employee, "progress": progress})
+
+        if employee.training_required:
+            required_count += 1
+            if progress["training_complete"]:
+                required_complete_count += 1
 
     return render_template(
-        "dashboard.html",
-        lessons_done=lessons_done,
-        lessons_total=lessons_total,
-        emails_answered=len(latest_attempts),
-        emails_total=emails_total,
-        inbox_score=calculate_score(emails_correct, emails_total),
+        "admin.html",
+        rows=rows,
+        employee_count=len(employees),
+        required_count=required_count,
+        required_complete_count=required_complete_count,
+        passing_score=PASSING_SCORE,
     )
 
 

@@ -50,3 +50,5 @@ All users and the company (Brightside Logistics) are fictional.
 - **Login system** - simulated employees log in with a username and password (passwords are stored as hashes)
 - **Training modules** - 5 lessons on spotting phishing, with example emails and key takeaways; progress is saved per user
 - **Practice inbox** - 6 simulated emails (4 phishing, 2 legitimate); users decide "Phishing" or "Legitimate" and get feedback with the red flags explained; score is based on each user's latest answer per email
+- **Training completion** - training is complete when a user finishes all 5 modules, answers all 6 practice emails, and scores 80% or higher in the inbox; the dashboard shows what is left
+- **Admin page** - the admin account can view every employee's modules, inbox score, and completion status (other users get a 403 Forbidden error)

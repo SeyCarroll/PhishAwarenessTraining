@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - Phish Awareness Training{% endblock %}
+
+{% block content %}
+<h1>Employee Training Progress</h1>
+<p>Training is complete when an employee finishes all modules, answers every practice email,
+and scores {{ passing_score }}% or higher in the practice inbox.</p>
+
+<div class="card-grid">
+    <div class="card stat-card">
+        <p class="stat-number">{{ employee_count }}</p>
+        <p>Employees</p>
+    </div>
+    <div class="card stat-card">
+        <p class="stat-number">{{ required_count }}</p>
+        <p>Required to train (failed simulated test)</p>
+    </div>
+    <div class="card stat-card">
+        <p class="stat-number">{{ required_complete_count }} of {{ required_count }}</p>
+        <p>Required employees finished</p>
+    </div>
+</div>
+
+{% if rows %}
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Training Required?</th>
+                    <th>Modules</th>
+                    <th>Emails Answered</th>
+                    <th>Inbox Score</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                    <tr>
+                        <td>{{ row.employee.full_name }}<br><span class="username">{{ row.employee.username }}</span></td>
+                        <td>{{ row.employee.department }}</td>
+                        <td>{% if row.employee.training_required %}Yes{% else %}No{% endif %}</td>
+                        <td>{{ row.progress.lessons_done }} / {{ row.progress.lessons_total }}</td>
+                        <td>{{ row.progress.emails_answered }} / {{ row.progress.emails_total }}</td>
+                        <td>{% if row.progress.emails_answered > 0 %}{{ row.progress.inbox_score }}%{% else %}-{% endif %}</td>
+                        <td>
+                            {% if row.progress.training_complete %}
+                                <span class="status status-done">&#10003; Complete</span>
+                            {% elif row.progress.lessons_done > 0 or row.progress.emails_answered > 0 %}
+                                <span class="status status-progress">In progress</span>
+                            {% else %}
+                                <span class="status status-todo">Not started</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p>No employees found.</p>
+{% endif %}
+{% endblock %}

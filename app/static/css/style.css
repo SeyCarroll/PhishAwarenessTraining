@@ -498,6 +498,81 @@ input[type="password"] {
     background-color: #4d4d4d;
 }
 
+.notice-success {
+    background-color: #d4edda;
+    border: 1px solid #2e7d32;
+    color: #155724;
+}
+
+.todo-list {
+    padding-left: 20px;
+}
+
+.todo-list li {
+    margin-bottom: 8px;
+}
+
+.todo-done {
+    color: #2e7d32;
+    font-weight: bold;
+    list-style: none;
+    margin-left: -20px;
+}
+
+.status-progress {
+    color: #b26a00;
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-card p {
+    margin: 0;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #1f3a5f;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin: 25px 0;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #dddddd;
+    white-space: nowrap;
+}
+
+.admin-table th {
+    background-color: #1f3a5f;
+    color: white;
+}
+
+.admin-table tbody tr:hover {
+    background-color: #eef3fa;
+}
+
+.username {
+    color: #666666;
+    font-size: 14px;
+}
+
 .footer {
     text-align: center;
     padding: 20px;

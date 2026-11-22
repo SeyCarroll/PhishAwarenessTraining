@@ -13,6 +13,9 @@
             {% if current_user.is_authenticated %}
                 <span class="nav-user">Logged in as {{ current_user.full_name }}</span>
                 <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+                {% if current_user.is_admin() %}
+                    <a href="{{ url_for('main.admin') }}">Admin</a>
+                {% endif %}
                 <a href="{{ url_for('main.logout') }}">Log Out</a>
             {% endif %}
         </nav>

@@ -6,10 +6,15 @@
 <h1>Welcome, {{ current_user.full_name }}</h1>
 <p>Department: {{ current_user.department }}</p>
 
-{% if current_user.training_required %}
+{% if progress.training_complete %}
+    <div class="notice notice-success">
+        <strong>&#10003; Training Complete!</strong> You finished all the training modules and scored
+        {{ progress.inbox_score }}% in the practice inbox. Great job staying alert!
+    </div>
+{% elif current_user.training_required %}
     <div class="notice notice-warning">
         <strong>Training Required:</strong> You did not pass the recent simulated phishing test.
-        Please complete the training lessons and final quiz below.
+        Please complete the training modules and the practice inbox below.
     </div>
 {% else %}
     <div class="notice notice-info">
@@ -21,31 +26,56 @@
     <div class="card">
         <h2>1. Training Modules</h2>
         <p>Learn the common signs of a phishing email.</p>
-        <p><strong>{{ lessons_done }} of {{ lessons_total }}</strong> modules completed</p>
-        {% if lessons_total > 0 and lessons_done == lessons_total %}
+        <p><strong>{{ progress.lessons_done }} of {{ progress.lessons_total }}</strong> modules completed</p>
+        {% if progress.all_lessons_done %}
             <p class="status status-done">&#10003; All modules completed</p>
             <a href="{{ url_for('main.lessons') }}">Review Modules &rarr;</a>
-        {% elif lessons_done > 0 %}
+        {% elif progress.lessons_done > 0 %}
             <a href="{{ url_for('main.lessons') }}">Continue Training &rarr;</a>
         {% else %}
             <a href="{{ url_for('main.lessons') }}">Start Training &rarr;</a>
         {% endif %}
     </div>
+
     <div class="card">
         <h2>2. Practice Inbox</h2>
         <p>Decide if emails are phishing or legitimate.</p>
-        <p><strong>{{ emails_answered }} of {{ emails_total }}</strong> emails answered</p>
-        {% if emails_answered > 0 %}
-            <p>Score: <strong>{{ inbox_score }}%</strong></p>
+        <p><strong>{{ progress.emails_answered }} of {{ progress.emails_total }}</strong> emails answered</p>
+        {% if progress.emails_answered > 0 %}
+            <p>Score: <strong>{{ progress.inbox_score }}%</strong></p>
             <a href="{{ url_for('main.inbox') }}">Continue Practicing &rarr;</a>
         {% else %}
             <a href="{{ url_for('main.inbox') }}">Open Inbox &rarr;</a>
         {% endif %}
     </div>
+
     <div class="card">
-        <h2>3. Final Quiz</h2>
-        <p>Test what you learned. You need 80% to pass.</p>
-        <p class="coming-soon">Coming in Phase 4</p>
+        <h2>3. Training Status</h2>
+        {% if progress.training_complete %}
+            <p class="status status-done">&#10003; Complete</p>
+            <p>You can still review the modules or practice the inbox any time.</p>
+        {% else %}
+            <p>To finish your training:</p>
+            <ul class="todo-list">
+                {% if progress.all_lessons_done %}
+                    <li class="todo-done">&#10003; Complete all training modules</li>
+                {% else %}
+                    <li>Complete {{ progress.lessons_total - progress.lessons_done }} more training module(s)</li>
+                {% endif %}
+
+                {% if progress.all_emails_answered %}
+                    <li class="todo-done">&#10003; Answer every practice email</li>
+                {% else %}
+                    <li>Answer {{ progress.emails_total - progress.emails_answered }} more practice email(s)</li>
+                {% endif %}
+
+                {% if progress.passed_inbox %}
+                    <li class="todo-done">&#10003; Score {{ passing_score }}% or higher in the inbox</li>
+                {% else %}
+                    <li>Score {{ passing_score }}% or higher in the inbox (now {{ progress.inbox_score }}%)</li>
+                {% endif %}
+            </ul>
+        {% endif %}
     </div>
 </div>
 {% endblock %}
