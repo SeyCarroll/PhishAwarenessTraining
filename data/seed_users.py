@@ -4,7 +4,7 @@ import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from app import create_app, db
-from app.models import User
+from app.models import User, LessonProgress, Attempt, QuizResult
 
 fake_users = [
     {
@@ -54,6 +54,9 @@ def seed():
     app = create_app()
 
     with app.app_context():
+        LessonProgress.query.delete()
+        Attempt.query.delete()
+        QuizResult.query.delete()
         User.query.delete()
 
         for info in fake_users:
@@ -73,6 +76,7 @@ def seed():
         print("\nTest logins:")
         for info in fake_users:
             print(f"  {info['username']:10} / {info['password']}")
+
 
 if __name__ == "__main__":
     seed()

@@ -1,11 +1,45 @@
 from flask import Blueprint, render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, login_required, current_user
+from flask_wtf.csrf import CSRFError
 from app import db
 from app.models import User, Lesson, LessonProgress, Scenario, Attempt
 
 main = Blueprint("main", __name__)
 
 PASSING_SCORE = 80
+
+
+@main.app_errorhandler(404)
+def page_not_found(error):
+    return render_template(
+        "error.html",
+        code=404,
+        title="Page Not Found",
+        message="Sorry, we couldn't find the page you were looking for. "
+                "The link may be wrong or the page may have been removed.",
+    ), 404
+
+
+@main.app_errorhandler(403)
+def forbidden(error):
+    return render_template(
+        "error.html",
+        code=403,
+        title="Access Denied",
+        message="You don't have permission to view this page. "
+                "If you think this is a mistake, contact the IT department at extension 4357.",
+    ), 403
+
+
+@main.app_errorhandler(CSRFError)
+def csrf_error(error):
+    return render_template(
+        "error.html",
+        code=400,
+        title="Form Expired",
+        message="This form has expired or could not be verified. "
+                "Please go back, refresh the page, and try again.",
+    ), 400
 
 
 @main.route("/")

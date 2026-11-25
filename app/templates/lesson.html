@@ -18,6 +18,7 @@
     </div>
 
     <form method="POST" action="{{ url_for('main.complete_lesson', lesson_id=lesson.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         {% if is_completed %}
             <button type="submit" class="btn">Continue</button>
         {% else %}

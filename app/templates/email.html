@@ -24,6 +24,7 @@
     <p class="hint">Tip: check the sender's address and hover your mouse over any links before you decide.</p>
 
     <form method="POST" action="{{ url_for('main.answer_email', scenario_id=scenario.id) }}" class="answer-buttons">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button type="submit" name="answer" value="phishing" class="btn-answer btn-phishing">This is Phishing</button>
         <button type="submit" name="answer" value="legitimate" class="btn-answer btn-legit">This is Legitimate</button>
     </form>

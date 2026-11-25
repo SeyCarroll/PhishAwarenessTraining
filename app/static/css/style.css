@@ -148,11 +148,6 @@ input[type="password"] {
     font-size: 22px;
 }
 
-.coming-soon {
-    color: #777777;
-    font-style: italic;
-}
-
 .card a {
     font-weight: bold;
 }
@@ -520,7 +515,7 @@ input[type="password"] {
 }
 
 .status-progress {
-    color: #b26a00;
+    color: #8a5300;
 }
 
 .stat-card {
@@ -571,6 +566,63 @@ input[type="password"] {
 .username {
     color: #666666;
     font-size: 14px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #ffbf00;
+    outline-offset: 2px;
+}
+
+.error-box {
+    background-color: white;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.error-code {
+    color: #666666;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 17px;
+    }
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .navbar a {
+        margin-left: 0;
+        margin-right: 15px;
+    }
+
+    .nav-user {
+        display: block;
+        margin: 5px 0;
+    }
+
+    .lesson-page,
+    .login-box {
+        padding: 20px;
+    }
+
+    .email-header,
+    .email-body,
+    .answer-box,
+    .result-box {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
 }
 
 .footer {
