@@ -6,171 +6,147 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from app import create_app, db
 from app.models import Lesson, LessonProgress
 
+# the html for each lesson lives with the row and is rendered as-is
 lessons = [
     {
-        "title": "What Is Phishing?",
+        "title": "What Phishing Actually Is",
         "lesson_order": 1,
         "content": """
-<h2>What is phishing?</h2>
-<p>Phishing is when a criminal pretends to be someone you trust so you will:</p>
+<h2>Phishing, in plain terms</h2>
+<p>Somebody writes an email that pretends to come from a company, a coworker, or a service you
+already use. The goal is narrow: get you to hand over a password, click a bad link, open a file,
+or send money.</p>
+<p>These emails cost almost nothing to send. The attacker only needs one person having a bad five
+minutes.</p>
+
+<h2>Where it shows up</h2>
 <ul>
-    <li>give them your password or personal information</li>
-    <li>click a dangerous link or open a dangerous file</li>
-    <li>send them money or gift cards</li>
+    <li>Email, usually in bulk</li>
+    <li>Text messages, which people call smishing</li>
+    <li>Phone calls, which people call vishing</li>
 </ul>
-<p>The name comes from "fishing." The attacker sends out bait and waits for someone to bite.</p>
+<p>Spear phishing is the same trick aimed at one person, loaded with details that person would
+recognize: their manager's name, their project, their travel schedule.</p>
 
-<h2>Why does it matter?</h2>
-<p>Most cyber attacks on companies start with one phishing email. If one employee
-clicks, an attacker can steal company data, lock up computers, or steal money.
-Attackers do not need to break in if someone opens the door for them.</p>
-
-<h2>Common types of phishing</h2>
-<ul>
-    <li><strong>Email phishing</strong> - a fake email sent to lots of people.</li>
-    <li><strong>Spear phishing</strong> - a fake email made for one person, using their name, job, or boss's name.</li>
-    <li><strong>Smishing</strong> - phishing by text message.</li>
-    <li><strong>Vishing</strong> - phishing by phone call (voice).</li>
-</ul>
-
-<h2>Example</h2>
+<h2>A quick example</h2>
 <div class="example-email">
     <p><strong>From:</strong> Amazon Support &lt;<span class="red-flag">support@amaz0n-orders.net</span>&gt;</p>
     <p><strong>Subject:</strong> Your order could not be delivered</p>
     <p>Dear Customer, we could not deliver your package.
     <span class="red-flag">Click here within 24 hours</span> to confirm your address or your order will be cancelled.</p>
 </div>
-<p>This email uses a fake address and a deadline to rush you. You will learn how to spot these signs in the next lessons.</p>
+<p>Two things are doing the work here: a domain that is almost right, and a countdown.</p>
 
 <div class="takeaways">
-    <h3>Key Takeaways</h3>
+    <h3>The short version</h3>
     <ul>
-        <li>Phishing is a trick to get your information, clicks, or money.</li>
-        <li>It can come by email, text, or phone call.</li>
-        <li>One click can affect the whole company.</li>
-        <li>When something feels off, slow down and check.</li>
+        <li>Phishing is a lie dressed up as a normal message.</li>
+        <li>Email is the usual route, but texts and calls count too.</li>
+        <li>One click is often all it takes.</li>
+        <li>Feeling rushed is a clue, not a reason to hurry.</li>
     </ul>
 </div>
 """,
     },
 
     {
-        "title": "Check the Sender",
+        "title": "Reading the From Line",
         "lesson_order": 2,
         "content": """
-<h2>The name is not the address</h2>
-<p>Every email has two parts in the "From" line:</p>
+<p>The From line shows two different things at once, and only one of them is worth trusting.</p>
 <ul>
-    <li>the <strong>display name</strong>, like "Linda Carter"</li>
-    <li>the <strong>real email address</strong>, like linda.carter@brightsidelogistics.com</li>
+    <li><strong>Display name</strong> - whatever text the sender typed, for example "Linda Carter"</li>
+    <li><strong>Address</strong> - the part inside the angle brackets, for example linda.carter@phishawareness.com</li>
 </ul>
-<p>Anyone can type any display name. Always look at the real address, not just the name.</p>
+<p>The display name is free text. Anyone can put a manager's name there in about four seconds.</p>
 
-<h2>Look-alike addresses</h2>
-<p>Attackers use addresses that look almost right. Our real company address ends in
-<strong>@brightsidelogistics.com</strong>. Watch out for tricks like:</p>
+<h2>What a fake address looks like</h2>
+<p>Our own addresses end in <strong>@phishawareness.com</strong>. Small changes are the whole
+trick:</p>
 <ul>
-    <li>an added dash: brightside<strong>-</strong>logistics.com</li>
-    <li>a different ending: brightsidelogistics<strong>.co</strong> or <strong>.net</strong></li>
-    <li>swapped letters or numbers: brightsidelog<strong>1</strong>stics.com</li>
-    <li>extra words: brightsidelogistics<strong>-support</strong>.com</li>
+    <li>phish<strong>-</strong>awareness.com - an extra dash</li>
+    <li>phishawareness<strong>.co</strong> or .net - a different ending</li>
+    <li>phish<strong>4</strong>wareness.com - a number where a letter should be</li>
+    <li>phishawareness<strong>-support</strong>.com - a word bolted on the end</li>
 </ul>
 
-<h2>Example</h2>
 <div class="example-email">
-    <p><strong>From:</strong> Linda Carter &lt;<span class="red-flag">linda.carter@brightside-logistics.co</span>&gt;</p>
+    <p><strong>From:</strong> Linda Carter &lt;<span class="red-flag">linda.carter@phish-awareness.co</span>&gt;</p>
     <p><strong>Subject:</strong> Are you at your desk?</p>
     <p>I need your help with something quick. Reply as soon as you see this.</p>
 </div>
-<p>The name looks like our CEO, but the address has a dash and ends in .co instead of .com.
-This is not from our company.</p>
+<p>Read the address, not the name. This one has a dash and stops at .co, so it did not come from
+inside the company.</p>
 
-<div class="takeaways">
-    <h3>Key Takeaways</h3>
-    <ul>
-        <li>Always check the real email address, not just the name.</li>
-        <li>Our real addresses end in @brightsidelogistics.com.</li>
-        <li>Look for extra dashes, wrong endings, and swapped letters.</li>
-        <li>Be extra careful when the email seems to come from a boss or manager.</li>
-    </ul>
+<div class="notice notice-info">
+    <strong>Rule of thumb:</strong> if the display name says boss and the address says somewhere
+    else, believe the address.
 </div>
 """,
     },
 
     {
-        "title": "Urgency, Fear, and Pressure",
+        "title": "Urgency Is a Trick",
         "lesson_order": 3,
         "content": """
-<h2>Why attackers rush you</h2>
-<p>Phishing emails try to make you act <strong>before you think</strong>. If you are
-worried or in a hurry, you are less likely to notice the warning signs.</p>
+<h2>Why the clock is always ticking</h2>
+<p>A frightened person skims. Skimming is exactly what the attacker needs, because most of these
+emails fall apart the moment you read them slowly.</p>
 
-<h2>Common pressure tricks</h2>
+<h2>The usual pressure plays</h2>
 <ul>
-    <li><strong>Deadlines:</strong> "Your account will be closed in 24 hours."</li>
-    <li><strong>Fear:</strong> "Suspicious activity was found on your account."</li>
-    <li><strong>The boss:</strong> "I need this done right now. I'm in a meeting so don't call."</li>
-    <li><strong>Secrecy:</strong> "Keep this between us for now."</li>
-    <li><strong>Rewards:</strong> "You won a gift card! Claim it today."</li>
+    <li><strong>A deadline.</strong> Your account closes in 24 hours.</li>
+    <li><strong>A scare.</strong> We found suspicious activity on your login.</li>
+    <li><strong>A boss in a hurry.</strong> I'm in meetings, don't call, just do it.</li>
+    <li><strong>A secret.</strong> Keep this between us for now.</li>
+    <li><strong>A prize.</strong> You have been selected, claim it today.</li>
 </ul>
 
-<h2>Gift card scams</h2>
-<p>A common trick is an email that looks like it is from a manager asking you to buy gift
-cards for a client or for employees, then send the codes back. Real managers will not ask
-for this by email. Gift cards are popular with criminals because they are hard to trace.</p>
+<h2>The gift card version</h2>
+<p>This one is worth knowing by heart. An email appears to be from a manager who needs gift cards
+for a client and will pay you back. You buy them, read the codes off the back, and send them along.
+The codes are spent within minutes and the money is gone. Criminals like gift cards because there
+is no chargeback and no way to trace where the value ended up.</p>
 
-<h2>Example</h2>
 <div class="example-email">
-    <p><strong>From:</strong> IT Security &lt;security@brightsidelogistics-alerts.net&gt;</p>
-    <p><strong>Subject:</strong> <span class="red-flag">FINAL WARNING: Account locked in 1 hour</span></p>
+    <p><strong>From:</strong> IT Security &lt;security@phishawareness-alerts.net&gt;</p>
+    <p><strong>Subject:</strong> <span class="red-flag">FINAL WARNING: account locked in 1 hour</span></p>
     <p>We detected unusual activity. <span class="red-flag">If you do not verify your account
     in the next hour, you will lose access to all company systems.</span></p>
 </div>
-<p>The scary subject line and short deadline are meant to make you panic and click.</p>
+<p>Notice what the subject line is doing. It is not asking you to think. It is trying to startle
+you into clicking before you get the chance to.</p>
 
-<div class="takeaways">
-    <h3>Key Takeaways</h3>
-    <ul>
-        <li>Pressure and panic are warning signs, not reasons to hurry.</li>
-        <li>Be careful with deadlines, threats, secrecy, and "too good to be true" prizes.</li>
-        <li>Managers will not ask you to buy gift cards by email.</li>
-        <li>It is always OK to take a minute and check.</li>
-    </ul>
-</div>
+<p>A deadline written inside an email is not a deadline. Real deadlines survive a phone call.</p>
 """,
     },
 
     {
-        "title": "Links and Attachments",
+        "title": "Links, Files, and QR Codes",
         "lesson_order": 4,
         "content": """
-<h2>Hover before you click</h2>
-<p>The words of a link can say anything. The real website it goes to can be different.
-On a computer, <strong>move your mouse over the link without clicking</strong>. The real
-address will show up, usually in the bottom corner of the screen.</p>
-<p>On a phone, press and hold the link to see the address instead of tapping it.</p>
+<h2>Hover first</h2>
+<p>Link text can say anything. Where it goes is decided separately, so check before you commit. On
+a computer, rest the pointer on the link and read the address that shows up in the corner of the
+window. On a phone, press and hold instead of tapping.</p>
 
-<h2>Reading a link</h2>
-<p>The most important part of a web address is the part right before the first single "/".</p>
+<h2>Which part of the address matters</h2>
+<p>The part to read is the bit just before the first single slash.</p>
 <ul>
-    <li>Real: https://<strong>brightsidelogistics.com</strong>/login</li>
-    <li>Fake: https://brightsidelogistics.com.<strong>login-check.net</strong>/login</li>
+    <li>https://<strong>phishawareness.com</strong>/login - goes to us</li>
+    <li>https://phishawareness.com.<strong>login-check.net</strong>/login - goes to login-check.net</li>
 </ul>
-<p>The fake one starts with our company name, but it really goes to "login-check.net."</p>
+<p>The second one is built to be skimmed. Everything in front of login-check.net is decoration.</p>
 
-<h2>Risky attachments</h2>
-<p>Attachments can hide harmful programs. Be careful with files you were not expecting, especially:</p>
+<h2>Files you did not ask for</h2>
+<p>Ask yourself one question before opening an attachment: was I expecting this? The riskiest
+kinds:</p>
 <ul>
-    <li><strong>.zip</strong> files (they can hide other files inside)</li>
-    <li><strong>.exe</strong> files (these are programs)</li>
-    <li>Office files that ask you to <strong>"Enable Content"</strong> or <strong>"Enable Macros"</strong></li>
+    <li><strong>.zip</strong> - can carry other files inside</li>
+    <li><strong>.exe</strong> - a program, not a document</li>
+    <li>Office files demanding <strong>Enable Content</strong> or <strong>Enable Macros</strong></li>
 </ul>
 
-<h2>QR codes</h2>
-<p>A QR code is just a link you can't read. Treat a QR code in an email the same as a link,
-and don't scan one from a message you weren't expecting.</p>
-
-<h2>Example</h2>
 <div class="example-email">
     <p><strong>From:</strong> Shipping Updates &lt;notice@fastfreight-tracking.biz&gt;</p>
     <p><strong>Subject:</strong> Delivery problem</p>
@@ -178,69 +154,61 @@ and don't scan one from a message you weren't expecting.</p>
     <p>Or <span class="red-flag">track your package here</span> (real address: http://track-parcel-now.ru)</p>
 </div>
 
+<h2>QR codes</h2>
+<p>A QR code is a link you cannot read. Same rules apply, and a code printed in an email you were
+not expecting is a bad bet.</p>
+
 <div class="takeaways">
-    <h3>Key Takeaways</h3>
-    <ul>
-        <li>Hover over links (or press and hold on a phone) before clicking.</li>
-        <li>Look at the part of the address right before the first "/".</li>
-        <li>Don't open attachments you weren't expecting, especially .zip and .exe files.</li>
-        <li>Never click "Enable Content" or "Enable Macros" on a file from an email.</li>
-    </ul>
+    <h3>Three habits</h3>
+    <ol>
+        <li>Hover, or press and hold, before clicking.</li>
+        <li>Read the address right before the first slash.</li>
+        <li>Skip unexpected attachments, especially .zip and .exe.</li>
+    </ol>
 </div>
 """,
     },
 
     {
-        "title": "Requests for Information or Money, and What to Do",
+        "title": "Money, Passwords, and What to Do After",
         "lesson_order": 5,
         "content": """
-<h2>Things real companies won't ask for by email</h2>
+<h2>Things that never arrive by email</h2>
 <ul>
-    <li>Your <strong>password</strong> - our IT department will never ask for it.</li>
-    <li><strong>MFA codes</strong> - the code sent to your phone when you log in. Never give it to anyone.</li>
-    <li>Changes to <strong>bank account details</strong> for a vendor or your paycheck.</li>
-    <li>Urgent <strong>wire transfers</strong> or payments outside the normal process.</li>
+    <li>Your password. IT will not ask, and neither will anyone else who needs it.</li>
+    <li>MFA codes. That six digit number exists to keep other people out.</li>
+    <li>New bank details for payroll or for a vendor.</li>
+    <li>A wire transfer that has to skip the normal approval process.</li>
 </ul>
 
-<h2>Verify it a different way</h2>
-<p>If an email asks for money or information, check that it is real <strong>without using
-anything in the email</strong>:</p>
-<ul>
-    <li>Call the person at a phone number you already know (not one in the email).</li>
-    <li>Walk over and ask them in person.</li>
-    <li>Go to the website by typing the address yourself.</li>
-</ul>
+<h2>Verify without using the email</h2>
+<p>If a message wants money or information, confirm it through a channel the message cannot
+control. Dial the number you already have on file, walk over and ask, or type the website address
+into the browser yourself.</p>
 
-<h2>Example</h2>
 <div class="example-email">
-    <p><strong>From:</strong> Payroll Department &lt;payroll@brightsidelogistics.com&gt;</p>
+    <p><strong>From:</strong> Payroll Department &lt;payroll@phishawareness.com&gt;</p>
     <p><strong>Subject:</strong> Update your direct deposit</p>
     <p><span class="red-flag">Reply with your new bank account and routing number</span>
     so your next paycheck is not delayed.</p>
 </div>
-<p>Even if the address looks right, an account can be hacked. A request for bank details by
-email should always be checked with a phone call or in person.</p>
+<p>Here the address really is ours, which is the point. A company mailbox can be taken over. A
+payroll change is a phone call, every time.</p>
 
-<h2>What to do if you see a phishing email</h2>
+<h2>If you spot one</h2>
 <ol>
-    <li><strong>Don't</strong> click links, open attachments, or reply.</li>
-    <li><strong>Report it</strong> to the IT department (extension 4357).</li>
-    <li><strong>Delete it</strong> after you report it.</li>
+    <li>Stop. No links, no attachments, no reply.</li>
+    <li>Report it to IT at extension 4357.</li>
+    <li>Delete it once IT has it.</li>
 </ol>
 
-<h2>What to do if you already clicked</h2>
-<p>Don't panic and don't hide it. <strong>Tell IT right away.</strong> If you typed in your
-password, change it. The faster IT knows, the less damage an attacker can do. Nobody gets in
-trouble for reporting quickly.</p>
+<h2>If you already clicked</h2>
+<p>Say so immediately. IT can reset a password in a minute. A week of silence is what turns a
+mistake into an incident. Reporting early is the expected behavior, not a confession.</p>
 
-<div class="takeaways">
-    <h3>Key Takeaways</h3>
-    <ul>
-        <li>Never share your password or MFA codes with anyone.</li>
-        <li>Check requests for money or bank changes with a phone call or in person.</li>
-        <li>Don't click, report to IT, then delete.</li>
-        <li>If you already clicked, tell IT right away.</li>
-    </ul>
+<div class="notice notice-warning">
+    <strong>Same goes for typing your password into a page you do not recognize:</strong> change it
+    right away and tell IT what happened.
 </div>
 """,
     },
@@ -267,6 +235,7 @@ def seed():
 
         for info in lessons:
             print(f"  {info['lesson_order']}. {info['title']}")
+
 
 if __name__ == "__main__":
     seed()

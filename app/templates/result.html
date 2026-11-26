@@ -14,6 +14,9 @@
 {% endif %}
 
 <div class="result-box">
+    {% if already_answered %}
+        <p class="hint">You already answered this email. To try again, use <strong>Retry All</strong> in the inbox.</p>
+    {% endif %}
     <p>
         You said this email was <strong>{% if user_said_phishing %}phishing{% else %}legitimate{% endif %}</strong>.
         This email was <strong>{% if scenario.is_phishing %}PHISHING{% else %}LEGITIMATE{% endif %}</strong>.

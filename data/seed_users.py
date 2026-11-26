@@ -4,7 +4,7 @@ import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from app import create_app, db
-from app.models import User, LessonProgress, Attempt, QuizResult
+from app.models import User, LessonProgress, Attempt, InboxEmail
 
 fake_users = [
     {
@@ -56,7 +56,7 @@ def seed():
     with app.app_context():
         LessonProgress.query.delete()
         Attempt.query.delete()
-        QuizResult.query.delete()
+        InboxEmail.query.delete()
         User.query.delete()
 
         for info in fake_users:

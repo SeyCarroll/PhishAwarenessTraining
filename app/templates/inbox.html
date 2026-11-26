@@ -5,7 +5,8 @@
 {% block content %}
 <h1>Practice Inbox</h1>
 <p>Open each email and decide if it is <strong>phishing</strong> or <strong>legitimate</strong>.
-Some of these emails are safe, so look carefully. You can try an email again at any time.</p>
+Some of these emails are safe, so look carefully. You get <strong>one answer per email</strong>.
+To start over, click <strong>Retry All</strong> to get a new random set of emails.</p>
 
 <div class="progress">
     <p class="progress-text">
@@ -34,6 +35,13 @@ Some of these emails are safe, so look carefully. You can try an email again at 
             </a>
         {% endfor %}
     </div>
+    {% if emails_answered > 0 %}
+        <form method="POST" action="{{ url_for('main.retry_inbox') }}"
+              onsubmit="return confirm('Start over? Your current answers and score will be cleared and you will get a new set of emails.');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-retry">Retry All</button>
+        </form>
+    {% endif %}
 {% else %}
     <p>No practice emails have been added yet.</p>
 {% endif %}

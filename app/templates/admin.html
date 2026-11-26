@@ -41,7 +41,13 @@ and scores {{ passing_score }}% or higher in the practice inbox.</p>
                     <tr>
                         <td>{{ row.employee.full_name }}<br><span class="username">{{ row.employee.username }}</span></td>
                         <td>{{ row.employee.department }}</td>
-                        <td>{% if row.employee.training_required %}Yes{% else %}No{% endif %}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('main.toggle_training', user_id=row.employee.id) }}" class="toggle-form">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                {% if row.employee.training_required %}Yes{% else %}No{% endif %}
+                                <button type="submit" class="btn-toggle">Change</button>
+                            </form>
+                        </td>
                         <td>{{ row.progress.lessons_done }} / {{ row.progress.lessons_total }}</td>
                         <td>{{ row.progress.emails_answered }} / {{ row.progress.emails_total }}</td>
                         <td>{% if row.progress.emails_answered > 0 %}{{ row.progress.inbox_score }}%{% else %}-{% endif %}</td>
@@ -50,6 +56,8 @@ and scores {{ passing_score }}% or higher in the practice inbox.</p>
                                 <span class="status status-done">&#10003; Complete</span>
                             {% elif row.progress.lessons_done > 0 or row.progress.emails_answered > 0 %}
                                 <span class="status status-progress">In progress</span>
+                            {% elif not row.employee.training_required %}
+                                <span class="status status-todo">Not required</span>
                             {% else %}
                                 <span class="status status-todo">Not started</span>
                             {% endif %}

@@ -8,7 +8,7 @@ body {
 }
 
 .container {
-    max-width: 900px;
+    max-width: 1200px;
     margin: 30px auto;
     padding: 0 20px;
     min-height: 70vh;
@@ -60,11 +60,6 @@ body {
     background-color: #f8d7da;
     color: #721c24;
     border: 1px solid #f5c6cb;
-}
-
-.flash-message {
-    background-color: #e2e3e5;
-    border: 1px solid #d6d8db;
 }
 
 .login-box {
@@ -560,6 +555,37 @@ input[type="password"] {
 }
 
 .admin-table tbody tr:hover {
+    background-color: #eef3fa;
+}
+
+.btn-retry {
+    width: auto;
+    margin-top: 0;
+    margin-bottom: 20px;
+    background-color: #666666;
+}
+
+.btn-retry:hover {
+    background-color: #4d4d4d;
+}
+
+.toggle-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-toggle {
+    padding: 4px 10px;
+    font-size: 14px;
+    background-color: white;
+    color: #1f3a5f;
+    border: 1px solid #1f3a5f;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-toggle:hover {
     background-color: #eef3fa;
 }
 

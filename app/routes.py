@@ -1,12 +1,14 @@
+import random
 from flask import Blueprint, render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, login_required, current_user
 from flask_wtf.csrf import CSRFError
 from app import db
-from app.models import User, Lesson, LessonProgress, Scenario, Attempt
+from app.models import User, Lesson, LessonProgress, Scenario, Attempt, InboxEmail
 
 main = Blueprint("main", __name__)
 
-PASSING_SCORE = 80
+PASSING_SCORE = 80  # percent needed to pass the inbox
+INBOX_SIZE = 8      # emails per round
 
 
 @main.app_errorhandler(404)
@@ -58,7 +60,7 @@ def login():
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
 
-        if username == "" or password == "":
+        if not username or not password:
             flash("Please enter both a username and password.", "error")
             return render_template("login.html")
 
@@ -96,7 +98,7 @@ def get_progress(user):
 
     latest_attempts = get_latest_attempts(user)
     emails_answered = len(latest_attempts)
-    emails_total = Scenario.query.count()
+    emails_total = get_inbox_size()
     emails_correct = count_correct(latest_attempts)
     inbox_score = calculate_score(emails_correct, emails_total)
 
@@ -151,12 +153,30 @@ def admin():
     )
 
 
+@main.route("/admin/toggle/<int:user_id>", methods=["POST"])
+@login_required
+def toggle_training(user_id):
+    if not current_user.is_admin():
+        abort(403)
+
+    employee = db.session.get(User, user_id)
+    if employee is None or employee.is_admin():
+        abort(404)
+
+    employee.training_required = not employee.training_required
+    db.session.commit()
+
+    if employee.training_required:
+        flash(f"{employee.full_name} is now required to complete training.", "success")
+    else:
+        flash(f"{employee.full_name} is no longer required to complete training.", "success")
+
+    return redirect(url_for("main.admin"))
+
+
 def get_completed_lesson_ids(user):
-    progress_rows = LessonProgress.query.filter_by(user_id=user.id).all()
-    completed_ids = []
-    for row in progress_rows:
-        completed_ids.append(row.lesson_id)
-    return completed_ids
+    rows = LessonProgress.query.filter_by(user_id=user.id).all()
+    return [row.lesson_id for row in rows]
 
 
 @main.route("/lessons")
@@ -186,12 +206,13 @@ def lesson(lesson_id):
     previous_lesson = None
     next_lesson = None
 
-    for i in range(len(all_lessons)):
-        if all_lessons[i].id == current_lesson.id:
+    for i, lesson in enumerate(all_lessons):
+        if lesson.id == current_lesson.id:
             if i > 0:
                 previous_lesson = all_lessons[i - 1]
             if i < len(all_lessons) - 1:
                 next_lesson = all_lessons[i + 1]
+            break
 
     is_completed = current_lesson.id in get_completed_lesson_ids(current_user)
 
@@ -231,20 +252,14 @@ def complete_lesson(lesson_id):
     return redirect(url_for("main.lessons"))
 
 
+# retries overwrite old answers, so only the last attempt per email counts
 def get_latest_attempts(user):
     attempts = Attempt.query.filter_by(user_id=user.id).order_by(Attempt.attempted_at, Attempt.id).all()
-    latest = {}
-    for attempt in attempts:
-        latest[attempt.scenario_id] = attempt
-    return latest
+    return {attempt.scenario_id: attempt for attempt in attempts}
 
 
 def count_correct(latest_attempts):
-    correct = 0
-    for attempt in latest_attempts.values():
-        if attempt.was_correct:
-            correct += 1
-    return correct
+    return sum(1 for attempt in latest_attempts.values() if attempt.was_correct)
 
 
 def calculate_score(correct, total):
@@ -253,30 +268,93 @@ def calculate_score(correct, total):
     return round(correct / total * 100)
 
 
+def get_inbox_size():
+    return min(INBOX_SIZE, Scenario.query.count())
+
+
+# clears past answers and deals a fresh random set of emails
+def make_new_inbox(user):
+    Attempt.query.filter_by(user_id=user.id).delete()
+    InboxEmail.query.filter_by(user_id=user.id).delete()
+
+    all_scenarios = Scenario.query.all()
+    picked = random.sample(all_scenarios, get_inbox_size())
+
+    for position, scenario in enumerate(picked, start=1):
+        db.session.add(InboxEmail(user_id=user.id, scenario_id=scenario.id, position=position))
+
+    db.session.commit()
+
+
+def get_inbox_scenarios(user):
+    rows = InboxEmail.query.filter_by(user_id=user.id).order_by(InboxEmail.position).all()
+
+    # first visit: nothing stored yet, so build the inbox
+    if not rows:
+        make_new_inbox(user)
+        rows = InboxEmail.query.filter_by(user_id=user.id).order_by(InboxEmail.position).all()
+
+    scenarios = [db.session.get(Scenario, row.scenario_id) for row in rows]
+    return [scenario for scenario in scenarios if scenario is not None]
+
+
+# red_flags is stored in one string, items separated by |
+def get_flags(scenario):
+    return scenario.red_flags.split("|") if scenario.red_flags else []
+
+
+def get_next_unanswered(user):
+    latest_attempts = get_latest_attempts(user)
+    for scenario in get_inbox_scenarios(user):
+        if scenario.id not in latest_attempts:
+            return scenario
+    return None
+
+
 @main.route("/inbox")
 @login_required
 def inbox():
-    all_scenarios = Scenario.query.order_by(Scenario.id).all()
+    inbox_scenarios = get_inbox_scenarios(current_user)
     latest_attempts = get_latest_attempts(current_user)
     emails_correct = count_correct(latest_attempts)
 
     return render_template(
         "inbox.html",
-        scenarios=all_scenarios,
+        scenarios=inbox_scenarios,
         latest_attempts=latest_attempts,
         emails_answered=len(latest_attempts),
         emails_correct=emails_correct,
-        emails_total=len(all_scenarios),
-        inbox_score=calculate_score(emails_correct, len(all_scenarios)),
+        emails_total=len(inbox_scenarios),
+        inbox_score=calculate_score(emails_correct, len(inbox_scenarios)),
     )
+
+
+@main.route("/inbox/retry", methods=["POST"])
+@login_required
+def retry_inbox():
+    make_new_inbox(current_user)
+    flash("Your inbox has been reset with a new set of emails. Good luck!", "success")
+    return redirect(url_for("main.inbox"))
 
 
 @main.route("/inbox/<int:scenario_id>")
 @login_required
 def email(scenario_id):
     scenario = db.session.get(Scenario, scenario_id)
-    if scenario is None:
+    if scenario is None or scenario not in get_inbox_scenarios(current_user):
         abort(404)
+
+    attempt = get_latest_attempts(current_user).get(scenario.id)
+    if attempt is not None:
+        return render_template(
+            "result.html",
+            scenario=scenario,
+            was_correct=attempt.was_correct,
+            user_said_phishing=attempt.user_said_phishing,
+            flags=get_flags(scenario),
+            next_scenario=get_next_unanswered(current_user),
+            already_answered=True,
+        )
 
     return render_template("email.html", scenario=scenario)
 
@@ -285,11 +363,15 @@ def email(scenario_id):
 @login_required
 def answer_email(scenario_id):
     scenario = db.session.get(Scenario, scenario_id)
-    if scenario is None:
+    if scenario is None or scenario not in get_inbox_scenarios(current_user):
         abort(404)
 
+    if scenario.id in get_latest_attempts(current_user):
+        flash("You already answered this email. Use Retry All to start over with new emails.", "error")
+        return redirect(url_for("main.email", scenario_id=scenario.id))
+
     answer = request.form.get("answer")
-    if answer != "phishing" and answer != "legitimate":
+    if answer not in ("phishing", "legitimate"):
         flash("Please choose Phishing or Legitimate.", "error")
         return redirect(url_for("main.email", scenario_id=scenario.id))
 
@@ -305,17 +387,12 @@ def answer_email(scenario_id):
     db.session.add(attempt)
     db.session.commit()
 
-    flags = []
-    if scenario.red_flags:
-        flags = scenario.red_flags.split("|")
-
-    next_scenario = Scenario.query.filter(Scenario.id > scenario.id).order_by(Scenario.id).first()
-
     return render_template(
         "result.html",
         scenario=scenario,
         was_correct=was_correct,
         user_said_phishing=user_said_phishing,
-        flags=flags,
-        next_scenario=next_scenario,
+        flags=get_flags(scenario),
+        next_scenario=get_next_unanswered(current_user),
+        already_answered=False,
     )
