@@ -20,14 +20,13 @@ scenarios = [
 <p><a href="#" class="fake-link" title="http://phishcommunitybank-secure.com.verify-portal.info/signin">Confirm activity</a></p>
 <p>Phish Community Bank, Member FDIC</p>
 """,
-        "red_flags": "The address phishcommunitybank-secure.com is not a bank you hold an account with"
+        "red_flags": "phishcommunitybank-secure.com is not a bank you have an account with"
                      "|No name on it, just Hello"
-                     "|Closed in 24 hours unless you act"
-                     "|The link actually lands on verify-portal.info"
-                     "|Banks don't send a link for you to type your password into",
-        "explanation": "A bank that already has your phone number will not ask you to re-enter your password "
-                       "through a link. Shut the email and go to the bank's site yourself, or call the number "
-                       "printed on your card.",
+                     "|You have 24 hours before the account closes"
+                     "|The link actually goes to verify-portal.info"
+                     "|Banks do not email a link for you to type your password into",
+        "explanation": "Banks will not send a link for you to re-enter your password. Close the email and "
+                       "open the bank's site yourself, or call the number on the back of your card.",
     },
     {
         "sender_name": "Human Resources",
@@ -43,10 +42,10 @@ through the HR portal on the intranet, same as last year.</p>
 <p>Phish Awareness Human Resources</p>
 """,
         "red_flags": "Comes from our own domain, @phishawareness.com"
-                     "|No link, no attachment, nothing to sign"
-                     "|Points at the portal you already use and an office you can walk into",
-        "explanation": "An ordinary reminder from HR. Nobody asks for a password and there is nothing to "
-                       "click.",
+                     "|Nothing to click and nothing to sign"
+                     "|Points at the HR portal you already use, and at an office you can walk into",
+        "explanation": "This is a normal HR reminder. There is nothing to click and nobody asks for a "
+                       "password.",
     },
     {
         "sender_name": "Linda Carter",
@@ -61,13 +60,13 @@ Details below.</p>
 <p>Keep this quiet until we announce it. Text me when it's done.</p>
 <p>Linda</p>
 """,
-        "red_flags": "phish-awareness.co is one character off our domain and ends in .co"
-                     "|Payment to a brand new vendor, pushed through the same day"
-                     "|Asks for silence until it is finished"
-                     "|Says she cannot take calls, which blocks the easy check",
-        "explanation": "Criminals impersonate executives because employees do not push back on the boss. "
-                       "Every payment request that arrives by email gets confirmed on a number you already "
-                       "have, and it still goes through the usual approvals.",
+        "red_flags": "phish-awareness.co has a dash in it and ends in .co"
+                     "|Wire transfer to a brand new vendor, same day"
+                     "|She wants it kept quiet until it is finished"
+                     "|She cannot take calls, so checking gets harder",
+        "explanation": "This kind of scam impersonates an executive because people do not like pushing back "
+                       "on the boss. Payment requests that arrive by email get confirmed on a number you "
+                       "already have, and they still go through the usual approvals.",
     },
     {
         "sender_name": "IT Help Desk",
@@ -83,14 +82,13 @@ email and every system that uses single sign-on.</p>
 <p>IT Help Desk</p>
 """,
         "red_flags": "Sent from phishawareness-support.net"
-                     "|Two hours until lockout"
-                     "|Link text shows our site"
-                     "|Destination is login-check.net"
+                     "|You have two hours before a lockout"
+                     "|The link text shows our site"
+                     "|The link itself goes to login-check.net"
                      "|No name on the greeting"
-                     "|IT has never sent a sign-in link by email",
-        "explanation": "They copied our web address into the visible text and sent the click somewhere "
-                       "else. If a password change is really due, start from the intranet, or call IT at "
-                       "extension 4357.",
+                     "|IT does not email sign-in links",
+        "explanation": "The visible link says our site, but the click goes somewhere else. If a password "
+                       "change is really due, start at the intranet, or call IT at extension 4357.",
     },
     {
         "sender_name": "IT Department",
@@ -105,9 +103,10 @@ during that window. Anything sent to you arrives once the work is finished.</p>
 <p>Phish Awareness IT</p>
 """,
         "red_flags": "Real domain, @phishawareness.com"
-                     "|A maintenance notice with nothing to click"
+                     "|There is nothing to click or reply to"
                      "|Gives the internal extension instead of a link",
-        "explanation": "Planned outage notices look like this: a time window, no action, no link.",
+        "explanation": "This is what a planned outage looks like: a date, a time window, and no action for "
+                       "you to take.",
     },
     {
         "sender_name": "Accounts Receivable",
@@ -123,11 +122,11 @@ Friday.</p>
 <p>FastFreight Shipping, Accounts Receivable</p>
 """,
         "red_flags": "A vendor we do not buy from"
-                     "|The invoice is a zip file"
-                     "|Late fee used to create a Friday panic"
-                     "|No amount, no purchase order, no contact name",
-        "explanation": "Fake invoices exist to get you to unzip something. If accounting does not recognize "
-                       "the vendor, leave the file closed and pass the email to IT.",
+                     "|The invoice is a .zip"
+                     "|A Friday late fee to make you hurry"
+                     "|No amount, no PO number, and nobody's name on it",
+        "explanation": "Fake invoices are sent to get you to unzip something. If accounting does not know "
+                       "the vendor, leave the file closed and hand the email to IT.",
     },
     {
         "sender_name": "Parcel Delivery Service",
@@ -143,13 +142,13 @@ sender.</p>
 <p>Parcel Delivery Service</p>
 """,
         "red_flags": "You are not waiting on a parcel"
-                     "|Dear Customer"
+                     "|Starts with Dear Customer"
                      "|$1.99 is small on purpose, so paying it feels harmless"
                      "|48 hours to decide"
                      "|parceldelivery-track.info is not a courier you use",
-        "explanation": "The tiny fee is the product here, not the parcel. It buys them a card number. If "
-                       "you are expecting a delivery, look it up on the courier's own site with the tracking "
-                       "number from your receipt.",
+        "explanation": "The $1.99 is the whole reason this email exists. Paying it hands over a card "
+                       "number. If you are waiting on a delivery, look it up on the courier's site with the "
+                       "tracking number from your receipt.",
     },
     {
         "sender_name": "Payroll Department",
@@ -161,9 +160,10 @@ sender.</p>
 <p>Talk to your supervisor about hours, or stop by payroll with anything else.</p>
 """,
         "red_flags": "Our own domain"
-                     "|Two short sentences, nothing attached"
+                     "|Two sentences and no attachment"
                      "|Sends you to a system you already log into",
-        "explanation": "Short and boring is usually the right answer for internal admin mail.",
+        "explanation": "Nothing unusual here. It is short, there is no attachment, and it points at the "
+                       "system payroll already uses.",
     },
     {
         "sender_name": "Tom Reed",
@@ -177,12 +177,12 @@ codes off the back? I'll square up with you tonight.</p>
 <p>Don't call, I can only text between sessions.</p>
 <p>Tom<br>Shipping</p>
 """,
-        "red_flags": "A free Gmail address standing in for a company one"
-                     "|Gift card codes are untraceable cash"
-                     "|Reimbursement promised later"
+        "red_flags": "A free Gmail address instead of a company one"
+                     "|Gift card codes are as good as cash and cannot be traced"
+                     "|He says he will pay you back later"
                      "|No calls allowed, which is exactly how you would check",
-        "explanation": "No manager has ever needed an employee to buy gift cards with their own money. Call "
-                       "Tom on the number you already have, or ask him in person next time you see him.",
+        "explanation": "Managers do not ask staff to buy gift cards with their own money. Call Tom on the "
+                       "number you have, or ask him in person next time you see him.",
     },
     {
         "sender_name": "Phish Awareness File Share",
@@ -196,12 +196,12 @@ codes off the back? I'll square up with you tonight.</p>
 <p><a href="#" class="fake-link" title="http://phishawareness-files.com.doc-view.ru/signin">Open document</a></p>
 """,
         "red_flags": "phishawareness-files.com borrows our name and adds a word"
-                     "|A file called Bonus_List is built to be irresistible"
-                     "|Shared documents should not need your password"
-                     "|The link ends up at doc-view.ru"
-                     "|No note from Linda saying what the file is",
-        "explanation": "File sharing notices work because being included feels personal. If the page asks "
-                       "for your company password, it has told you what it is after.",
+                     "|Bonus_List is the kind of file name people click"
+                     "|A shared document should not need your password"
+                     "|The link goes to doc-view.ru"
+                     "|No note from Linda about what the file is",
+        "explanation": "Shared-file notices work because being included feels personal. If the page asks "
+                       "for your company password, it is not a file share.",
     },
     {
         "sender_name": "Facilities",
@@ -215,8 +215,8 @@ and assemble in the north lot.</p>
 <p>Phish Awareness Facilities</p>
 """,
         "red_flags": "Real domain"
-                     "|Nothing to click and nothing to send",
-        "explanation": "Company safety notices read like this. There is nothing here to act on.",
+                     "|Nothing to click, nothing to send",
+        "explanation": "This is an ordinary safety notice. There is nothing to act on.",
     },
     {
         "sender_name": "Employee Rewards",
@@ -230,13 +230,13 @@ and assemble in the north lot.</p>
 expires at midnight.</p>
 <p><a href="#" class="fake-link" title="http://employee-perks-center.com/claim-prize">Claim your prize</a></p>
 """,
-        "red_flags": "No contest was ever entered"
-                     "|A prize that needs your date of birth"
+        "red_flags": "You never entered a contest"
+                     "|A prize that wants your date of birth"
                      "|Midnight deadline"
-                     "|employee-perks-center.com is not a company we work with"
-                     "|Flattery used as the hook",
-        "explanation": "A prize you did not enter is data collection with a bow on it. Date of birth and "
-                       "home address are enough to open accounts in your name.",
+                     "|employee-perks-center.com is not a company we deal with"
+                     "|The compliment is the hook",
+        "explanation": "You cannot win a contest you did not enter. Date of birth and home address are "
+                       "enough to open accounts in your name.",
     },
     {
         "sender_name": "Human Resources",
@@ -250,9 +250,9 @@ Food is provided.</p>
 <p>Phish Awareness HR</p>
 """,
         "red_flags": "Sent from hr@phishawareness.com"
-                     "|An invitation, not a request"
-                     "|Optional detail you can also give in person",
-        "explanation": "An invite from a real internal address, with no links and nothing to sign.",
+                     "|It is an invitation and asks for nothing"
+                     "|The allergy detail can also be given in person",
+        "explanation": "An invite from a real internal address. No links, nothing to sign.",
     },
     {
         "sender_name": "Voicemail System",
@@ -266,11 +266,11 @@ Food is provided.</p>
 <p class="attachment">Attachment: Voicemail_0412.html (12 KB)</p>
 """,
         "red_flags": "phishawareness-voip.net is not our phone system"
-                     "|A voicemail delivered as an .html file, not audio"
-                     "|No name, no department, no hint of who called"
+                     "|A voicemail that arrives as an .html file"
+                     "|No name or department, and no clue who called"
                      "|Our phone system leaves messages on the handset",
-        "explanation": "An .html attachment opens a web page, usually a fake login screen. Listen to the "
-                       "message on your desk phone instead.",
+        "explanation": "An .html attachment opens a web page, and that page is usually a fake login screen. "
+                       "Check the message on your desk phone instead.",
     },
 ]
 
